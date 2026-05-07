@@ -1,0 +1,210 @@
+
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\title{Kaon LCDA Moments from HOPE: A 15-Minute Talk Script (Expanded Notes)}
+\author{Alex Chang (National Yang Ming Chiao Tung University)}
+\date{\today}
+
+\newcommand{\LCDA}{\phi_K}
+\newcommand{\xiM}[1]{\langle \xi^{#1} \rangle}
+\newcommand{\alphas}{\alpha_s}
+\newcommand{\msbar}{\overline{\text{MS}}}
+\newcommand{\gev}{\text{ GeV}}
+\newcommand{\tilQ}{\tilde{Q}}
+\newcommand{\tilw}{\tilde{\omega}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\order}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\CW}[1]{C_W^{(#1)}}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Reading time: $\sim$15 minutes at 130--160 wpm.}\\
+This script is written to be read verbatim, with inline cues for slide transitions and presenter notes.\\[0.5em]
+\textit{Keywords:} kaon LCDA, Mellin moments, HOPE, heavy-quark OPE, lattice QCD, excited-state contamination, GEVP, AIC.
+\end{center}
+
+\hrule
+\vspace{1em}
+
+\tableofcontents
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Slide 1 --- Title}
+\textbf{Script.} Good morning/afternoon. I'm \textbf{Alex Chang} from \textbf{National Yang Ming Chiao Tung University}. Today I will present our lattice QCD determination of the \textbf{first and second Mellin moments of the kaon light-cone distribution amplitude (LCDA)} using the \textbf{Heavy-Quark Operator Product Expansion (HOPE)} framework. The central message is that HOPE lets us fit Euclidean two-current correlators, computed on the lattice with a \emph{fictitious valence heavy quark}, to a perturbative OPE whose nonperturbative inputs are precisely the LCDA moments of interest. We obtain stable determinations of $\xiM{1}$ and $\xiM{2}$, with a systematic roadmap toward a controlled continuum limit.
+
+\paragraph{Presenter cue.} Breathe; set the stage. Emphasize ``\emph{Euclidean $\to$ light-cone}'' bridge and ``\emph{moments from fits}''.
+
+\section*{Slide 2 --- Why Kaon LCDAs Matter}
+\textbf{Script.} The kaon LCDA encodes how the longitudinal momentum is shared between the valence $s$ and $\bar{u}$ in the $K^+$. It enters QCD factorization formulae for \emph{exclusive} processes. The \textbf{first moment} $\xiM{1}$ quantifies the $SU(3)$-flavor asymmetry driven by $m_s\neq m_{u}$, while the \textbf{second moment} $\xiM{2}$ controls the width of the distribution. Accurate lattice determinations reduce hadronic uncertainties in precision tests of the Standard Model.
+
+\paragraph{Mathematical reminder.} The LCDA $\LCDA(\xi,\mu)$ is normalized on $\xi\in[-1,1]$; moments are
+\begin{equation}
+  \xiM{n}(\mu) \equiv \int_{-1}^{1} d\xi\; \xi^n\, \LCDA(\xi,\mu).
+\end{equation}
+Often one trades $\xiM{n}$ for Gegenbauer moments $a_n(\mu)$ using the conformal expansion; we keep Mellin moments here because HOPE gives them directly.
+
+\section*{Slide 3 --- Why Euclidean Lattices Cannot ``Go to the Light Cone''}
+\textbf{Script.} Light-cone dynamics live at $x^2=0$. Lattice QCD is formulated in Euclidean space, where that light-cone surface has no direct analogue; hence we cannot simply ``sample'' matrix elements at $x^2=0$. Several complementary approaches bridge this gap: quasi- and pseudo-distributions, direct local-operator moments, and OPE-based strategies. Each has trade-offs in matching, power corrections, and operator mixing. Our approach today is \textbf{HOPE}, which modifies the operator content so that a Euclidean correlator is factorized in terms of the desired light-cone moments.
+
+\paragraph{Key limitation of local operators.} For high spin $n$, lattice regularization reduces $SO(4)\to H(4)$ (hypercubic), generating complicated operator mixing and power divergences. In practice, beyond $n\gtrsim 4$ the mixing problem becomes prohibitive.
+
+\section*{Slide 4 --- HOPE in One Slide}
+\textbf{Script.} The HOPE observable is a \emph{hadronic tensor} built from two local bilinear currents that involve a \textbf{fictitious heavy quark} $\Psi$ and a light flavor $\psi_A$:
+\begin{equation}
+  T\{J_\mu^A(z/2) J_\nu^B(-z/2)\},\qquad
+  J_\mu^A = \bar{\Psi}\,\Gamma_\mu^A\,\psi_A,\quad
+  J_\nu^B = \bar{\psi}_B\,\Gamma_\nu^B\,\Psi.
+\end{equation}
+We insert this between the kaon and the vacuum, Fourier transform with respect to $q\cdot z$, and obtain a tensor $V_{\mu\nu}(p,q)$ that admits a perturbative OPE with \textbf{Wilson coefficients} $\CW{n}$ (we use \textbf{one-loop} coefficients) multiplying the \textbf{LCDA moments} $\xiM{n}(\mu)$. The kinematic variables are
+\begin{equation}
+  \tilQ^2 \equiv -q^2 + m_\Psi^2,\qquad
+  \tilw \equiv \frac{2\,p\!\cdot\! q}{\tilQ^2},
+\end{equation}
+and the factorized expansion is organized in powers of $\tilw$.
+
+\paragraph{Physical picture.} The heavy quark $\Psi$ acts as a hard probe that pushes the operator product into the perturbative domain while keeping the nonperturbative content in the LCDA moments.
+
+\section*{Slide 5 --- Symmetry Handles: Even vs.\ Odd Towers}
+\textbf{Script.} A practical virtue of HOPE is a clean \textbf{separation between even and odd} moment towers using $q\to -q$:
+\begin{itemize}[leftmargin=1.5em]
+  \item The contribution built on $\tilw^{2n}$ (even moments) is \textbf{antisymmetric} in $q$ for the structures we project.
+  \item The contribution built on $\tilw^{2n+1}$ (odd moments) is \textbf{symmetric} in $q$.
+\end{itemize}
+This allows targeted projections to isolate $\xiM{1}$ and $\xiM{2}$ with minimal cross-contamination.
+
+\paragraph{Tensor structure.} For vector currents, a leading structure is
+\begin{equation}
+  V_{\mu\nu} \supset \frac{i\,\eps_{\mu\nu\rho\sigma}\,q^\rho p^\sigma}{\tilQ^2}
+  \; f_K \;\sum_{n\ge0} \CW{n}(\tilQ^2,\mu^2,m_\Psi)\,\xiM{n}(\mu)\,\tilw^{\,n},
+\end{equation}
+with definite symmetry under $q\to -q$ and well-defined real/imaginary leading behavior depending on kinematics.
+
+\section*{Slide 6 --- From Momentum Space to Time--Momentum Space}
+\textbf{Script.} We analyze the same physics in two equivalent but numerically complementary pictures:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Momentum space:} Fit $V_{\mu\nu}(p,q)$ directly to the HOPE series.
+  \item \textbf{Time--momentum space:} Inverse Fourier transform the temporal component $q_4$ to a Euclidean time separation $\tau$,
+  \begin{equation}
+    R_{\mu\nu}(\tau,p,\bm{q}) \equiv \int_0^\infty dq_4\, e^{-i\tau q_4}\, V_{\mu\nu}(p,q)\,,
+  \end{equation}
+  where the kernel is analytically known from the OPE. The transformed correlators become \textbf{highly correlated} across $\tau$ and $\bm{q}$, which we exploit for noise reduction through \emph{(anti)symmetrizations} and difference combinations.
+\end{enumerate}
+
+\paragraph{Practical gain.} Strong cross-correlations make delicate cancellations numerically stable and enhance sensitivity to the symmetry-projected moment towers.
+
+\section*{Slide 7 --- Lattice Setup (Representative)}
+\textbf{Script.} Our baseline ensemble uses
+\begin{itemize}[leftmargin=1.5em]
+  \item spatial-temporal extent $32^3\times 64$ at lattice spacing $a\approx 0.075\ \text{fm}$,
+  \item $\sim 500$ gauge configurations and 16 sources per configuration,
+  \item meson momenta chosen to realize $\tilw\sim 0.4$ and $(a m_\Psi)^2 \sim 0.06$, balancing perturbative control with discretization.
+\end{itemize}
+We compute two-current three-point functions with multiple source--sink separations to assess excited-state effects.
+
+\paragraph{Outlook.} Multiple lattice spacings and varied $m_\Psi$ will sharpen discretization control and matching windows.
+
+\section*{Slide 8 --- Excited-State Contamination and Its Control}
+\textbf{Script.} As usual, finite Euclidean time leads to overlap with excited states. We employ three complementary tools:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Source--sink variations} to test plateau stability.
+  \item \textbf{GEVP (Generalized Eigenvalue Problem)} to build optimized interpolators with enhanced ground-state overlap at shorter times.
+  \item \textbf{AIC-guided model selection} across reasonable fit windows and state counts, penalizing unnecessary complexity.
+\end{enumerate}
+Consistency across these methods is part of our systematic validation.
+
+\paragraph{Cue.} Show a comparison panel: with vs.\ without GEVP, indicating earlier, flatter plateaus with GEVP.
+
+\section*{Slide 9 --- Fitting Strategy and Correlated Statistics}
+\textbf{Script.} We perform \emph{separate channel fits} to the HOPE series, using \textbf{one-loop} Wilson coefficients $\CW{n}$ and treating $f_K$ and $m_\Psi$ as shared parameters constrained from the even/symmetric sector. Two technical points improve robustness:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Full covariance treatment} for the highly correlated $R_{\mu\nu}(\tau)$ (or $V_{\mu\nu}$) data; we use shrinkage or regularized inverses as needed.
+  \item \textbf{Symmetrization} in $q$ and $\tau$ to cancel common-mode noise before fitting the projected observables for even/odd moment towers.
+\end{itemize}
+Within current statistics, channels agree within errors, and global-fit $\chi^2/\mathrm{dof}\sim \mathcal{O}(1)$, providing an internal consistency check.
+
+\section*{Slide 10 --- Kinematics and Leading Behavior}
+\textbf{Script.} With $\tilw\sim 0.4$, the \textbf{imaginary part} of the leading projected structure provides clean sensitivity to a specific tower (e.g.\ even), while the \textbf{real part} starts at higher order. Jointly fitting real and imaginary parts improves constraints on $\xiM{1}$, $\xiM{2}$, $f_K$, and $m_\Psi$ in a correlated way.
+
+\paragraph{Equation cue.} Emphasize the leading antisymmetric piece
+\begin{equation}
+ \Im\, V_{\mu\nu} \propto \frac{\eps_{\mu\nu\rho\sigma} q^\rho p^\sigma}{\tilQ^2}\; f_K \sum_{n\ge 0} \CW{2n}\,\xiM{2n}\,\tilw^{2n}\,,
+\end{equation}
+and the corresponding symmetric part for odd moments.
+
+\section*{Slide 11 --- What We Extract}
+\textbf{Script.} From the HOPE fits we extract:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Kaon moments} $\xiM{1}(\mu)$ and $\xiM{2}(\mu)$ at a reference scale $\mu$ in the $\msbar$ scheme.
+  \item \textbf{Decay constant} $f_K$ (as a useful cross-check and nuisance parameter).
+  \item The effective \textbf{heavy-quark mass} $m_\Psi$ that best stabilizes the matching window.
+\end{itemize}
+We then test channel-by-channel stability and compare with literature bands (when available) at the same $\mu$.
+
+\paragraph{Presenter note.} If you have numeric results on a later slide, preview verbal values here with uncertainties (stat \& syst).
+
+\section*{Slide 12 --- Systematic Effects: A Budget}
+\textbf{Script.} Our current dominant errors are statistical, but the main systematic categories and their handles are:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Discretization} $\order{a^2}$ and heavy-quark artifacts $\order{(a m_\Psi)^2}$: addressed by future multi-$a$ and multi-$m_\Psi$ runs.
+  \item \textbf{Perturbative matching} (truncation at one loop): estimated via scale variation $\mu$ and by exploring alternate $m_\Psi$ that reshuffle higher orders.
+  \item \textbf{Excited states}: controlled by multi-$t_{\text{sep}}$ fits and GEVP; residuals estimated from fit-window variations (AIC spread).
+  \item \textbf{Finite volume}: expected subleading at our $m_\pi L$, but to be revisited when adding finer/coarser lattices.
+  \item \textbf{Renormalization scheme/scale}: report in $\msbar$ at a standard $\mu$ with perturbative running for comparison.
+\end{enumerate}
+
+\section*{Slide 13 --- Toward the Continuum Limit}
+\textbf{Script.} With a single lattice spacing, we cannot execute a controlled continuum limit, but we can set up the functional form:
+\begin{equation}
+  \xiM{2}(a,\ldots) = A + B\,a^2 + C\,\alphas(a)\,a^2 + D\,(a m_\Psi)^2 + \ldots
+\end{equation}
+The plan is to add at least two more spacings, similar physical volumes, and matched kinematics, enabling a clean extrapolation and cross-checks of the $a^2$ slope. The same applies to $\xiM{1}$, noting its different symmetry projection and sensitivity to SU(3) breaking.
+
+\paragraph{Cue.} Show a mock $a^2$-trajectory with current point and expected error shrinkage.
+
+\section*{Slide 14 --- Cross-Checks and External Validation}
+\textbf{Script.} Methodologically, HOPE has been validated in the pion sector (including quenched studies) up to the fourth moment, lending confidence that the operator basis and matching are robust. In our kaon analysis, we also perform:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Channel consistency checks} across different Lorentz projections and symmetry sectors.
+  \item \textbf{Kinematic stability} under small variations of $\tilw$ and momentum assignments.
+  \item \textbf{Posterior predictive checks} to ensure the fitted model reproduces withheld correlator slices.
+\end{itemize}
+
+\section*{Slide 15 --- Summary}
+\textbf{Script.} To summarize:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Framework.} HOPE provides a practical, systematically improvable bridge from Euclidean two-current correlators with a fictitious heavy quark to light-cone LCDA moments.
+  \item \textbf{Results.} With a $32^3\times 64$ ensemble at $a\approx 0.075\ \text{fm}$ and solid statistics, we extract $\xiM{1}$ and $\xiM{2}$ with stable, channel-consistent HOPE fits using one-loop Wilson coefficients.
+  \item \textbf{Next steps.} Add lattice spacings and vary $m_\Psi$ to control discretization and matching; extend momenta to refine $\tilw$ coverage; and tighten errors for a clean continuum limit.
+\end{enumerate}
+Thank you for your attention. I’m happy to take questions.
+
+\section*{Appendix A --- Condensed 2--3 Minute Backup (Optional)}
+For time-constrained sessions: HOPE fits Euclidean two-current correlators with a fictitious heavy quark to a one-loop OPE whose coefficients multiply LCDA moments. Symmetry projections split even/odd towers, isolating $\xiM{1}$ and $\xiM{2}$. On a $32^3\times 64$ ensemble at $a\approx0.075$ fm with strong statistics, correlated fits across real/imag parts and channels yield stable extractions; dominant errors are statistical. Continuum control needs additional spacings and $m_\Psi$ variation; the method scales naturally to higher moments.
+
+\section*{Appendix B --- Common Q\&A Prompts}
+\paragraph{Q: How sensitive are results to the choice of $m_\Psi$?}
+A: We view $m_\Psi$ as part of the matching window. We test several values such that $\tilQ^2$ remains perturbative while $(a m_\Psi)^2$ remains moderate. Stability of $\xiM{n}$ across those choices enters the systematic.
+
+\paragraph{Q: Why one loop for the Wilson coefficients?}
+A: One loop strikes a balance between perturbative control and complexity. Scale variations and $m_\Psi$ scans provide an estimate of truncation effects; higher-loop inputs would reduce this uncertainty further.
+
+\paragraph{Q: How do you ensure odd/even separation is clean?}
+A: We exploit $q\to -q$ symmetry explicitly at the level of projected correlators and use (anti)symmetrizations in $\tau$ and $\bm{q}$ that maximize correlated cancellations, validated by null tests on the opposite tower.
+
+\paragraph{Q: What about LaMET/pseudo-DA comparisons?}
+A: HOPE is complementary. It avoids power-divergent mixing in high-spin local operators while keeping a transparent OPE. Cross-method comparisons are valuable consistency checks and will be pursued as statistics improve.
+
+\end{document}

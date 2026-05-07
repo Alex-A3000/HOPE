@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+*.so
+
+.venv/
+venv/
+env/
+.env
+
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large/local research data. Keep these out of git; symlink or copy them when running fits.
+B451/
+B452/
+N304/
+N305/
+N450/
+kaon_result/
+m_phi/
+reweightingfactors/
+Vuv_fittingresults*/
+OneLoopfitting*/
+one_loop_Ruv_fit/
+
+# Large binary work-session files and generated fit artifacts.
+*.spydata
+*.npz
+*.npy
+*.pkl
+*.pickle
+
+# Generated local outputs.
+results/*
+!results/README.md
+plotresult/
+average_data/
+souce/
+source/
+flash/

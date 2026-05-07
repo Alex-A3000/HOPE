@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HOPE: install editable package",
+      "type": "shell",
+      "command": "python3 -m pip install -e .",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "HOPE: compile Python",
+      "type": "shell",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m compileall -q src scripts",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MPLCONFIGDIR": "/tmp/matplotlib-cache"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "HOPE: run AIC moment summary",
+      "type": "shell",
+      "command": "PYTHONPATH=src MPLCONFIGDIR=/tmp/matplotlib-cache python3 scripts/aic/plot_aic_moment_summary.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "HOPE: generate LCDA plot",
+      "type": "shell",
+      "command": "PYTHONPATH=src MPLCONFIGDIR=/tmp/matplotlib-cache python3 scripts/plots/kaon_lcda_lattice_plot.py --output results/kaon_lcda_lattice_plot.png",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
+

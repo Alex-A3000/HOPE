@@ -1,0 +1,46 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/src"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticMode": "workspace",
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.env.linux": {
+    "PYTHONPATH": "${workspaceFolder}/src",
+    "MPLCONFIGDIR": "/tmp/matplotlib-cache"
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.git/objects/**": true,
+    "**/B451/**": true,
+    "**/B452/**": true,
+    "**/N304/**": true,
+    "**/N305/**": true,
+    "**/N450/**": true,
+    "**/kaon_result/**": true,
+    "**/OneLoopfitting*/**": true,
+    "**/Vuv_fittingresults*/**": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/B451": true,
+    "**/B452": true,
+    "**/N304": true,
+    "**/N305": true,
+    "**/N450": true,
+    "**/kaon_result": true,
+    "**/OneLoopfitting*": true,
+    "**/Vuv_fittingresults*": true,
+    "**/results": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  }
+}
+

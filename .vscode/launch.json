@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "MPLCONFIGDIR": "/tmp/matplotlib-cache"
+      }
+    },
+    {
+      "name": "HOPE: AIC moment summary",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/aic/plot_aic_moment_summary.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src",
+        "MPLCONFIGDIR": "/tmp/matplotlib-cache"
+      }
+    }
+  ]
+}
+
